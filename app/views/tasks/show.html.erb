@@ -1,0 +1,16 @@
+<h1 class="m-3"><%= @task.title %></h1>
+
+<p class="alert alert-secondary" role="alert"><%= @task.details %></p>
+
+<div class="form-check my-3">
+  <%= check_box_tag "completed", @task.id, @task.completed,
+        disabled: true, class: "form-check-input", id: "completedCheck" %>
+  <%= label_tag "completedCheck", "This task is completed", class: "form-check-label" %>
+</div>
+
+<%= link_to "Edit this task", edit_task_path %>
+<%= link_to "Back to list", tasks_path %>
+<%= link_to "Delete",
+    task_path(@task),
+    data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}
+    %>

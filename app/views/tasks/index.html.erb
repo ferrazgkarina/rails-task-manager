@@ -1,0 +1,14 @@
+<h1 class="m-3">My tasks</h1>
+
+<div>
+  <ul class="list-group">
+    <% @tasks.each do |task| %>
+      <li class="list-group-item d-flex align-items-center">
+        <%= check_box_tag "completed", task.id, task.completed, disabled: true, class: "form-check-input me-2" %>
+        <%= link_to task.title, task_path(task) %></li>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<%= link_to "Create a new task", new_task_path, class: "btn btn-primary m-3" %>
